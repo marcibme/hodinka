@@ -1,0 +1,525 @@
+﻿<Window x:Class="Hódinka.GombWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Gömb"  SizeToContent="WidthAndHeight">
+    <Grid Background="#FFE3C79C" ToolTip="Jobb klikk hadiszámolóba beillesztés">
+        <Grid.Resources>
+            <Style BasedOn="{StaticResource tbstyle2}" TargetType="TextBlock"/>
+        </Grid.Resources>
+        <Grid.ContextMenu>
+            <ContextMenu >
+                <MenuItem Header="Kiválasztott a támadó" Click="MenuItemTamado_Click"  />
+                <MenuItem Header="Kiválasztott a védő" Click="MenuItemVedo_Click"  />
+            </ContextMenu>
+        </Grid.ContextMenu>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="465"/>
+            <ColumnDefinition Width="Auto"/>
+        </Grid.ColumnDefinitions>
+        <Grid Name="gridEplist" Grid.Column="1" Margin="10,0,0,0">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="Auto" MinWidth="50"/>
+            </Grid.ColumnDefinitions>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+            </Grid.RowDefinitions>
+            <Border Background="#FF8D6243" Grid.ColumnSpan="3" BorderThickness="0,0,0,4" BorderBrush="#FFE4D9C3" >
+                <TextBlock HorizontalAlignment="Center" FontWeight="SemiBold" Text="{Binding Path=SorszamNev}" ToolTip="Bal klikkre a sorszám vágólapra kerül" MouseLeftButtonUp="txtNev_MouseLeftButtonUp" Foreground="#FFDEFFFF"/>
+            </Border>
+            <StackPanel Grid.Row="1">
+                <Border  BorderThickness="1" BorderBrush="White">
+                    <TextBlock Text="Szabad Terület:" />
+                </Border>
+                <Border  BorderThickness="1" BorderBrush="White">
+                    <TextBlock Text="Ház:" />
+                </Border>
+                <Border  BorderThickness="1" BorderBrush="White">
+                    <TextBlock Text="Barakk:" />
+                </Border>
+                <Border  BorderThickness="1" BorderBrush="White">
+                    <TextBlock Text="Kovácsműhely:" />
+                </Border>
+                <Border  BorderThickness="1" BorderBrush="White">
+                    <TextBlock Text="Tanya:" />
+                </Border>
+                <Border  BorderThickness="1" BorderBrush="White">
+                    <TextBlock Text="Könyvtár:" />
+                </Border>
+                <Border  BorderThickness="1" BorderBrush="White">
+                    <TextBlock Text="Raktár:" />
+                </Border>
+                <Border  BorderThickness="1" BorderBrush="White">
+                    <TextBlock Text="Bányák:" />
+                </Border>
+
+                <Border  BorderThickness="1" BorderBrush="White">
+                    <TextBlock Text="Őrtorony:" />
+                </Border>
+                <Border  BorderThickness="1" BorderBrush="White">
+                    <TextBlock Text="Kocsma:" />
+                </Border>
+                <Border  BorderThickness="1" BorderBrush="White">
+                    <TextBlock Text="Templom:" />
+                </Border>
+                <Border  BorderThickness="1" BorderBrush="White">
+                    <TextBlock Text="Kórház:" />
+                </Border>
+                <Border  BorderThickness="1" BorderBrush="White">
+                    <TextBlock Text="Piac:" />
+                </Border>
+                <Border  BorderThickness="1" BorderBrush="White">
+                    <TextBlock Text="Bank:" />
+                </Border>
+                
+                
+                <Border  BorderThickness="1" Margin="0,10,0,0" BorderBrush="White">
+                    <TextBlock Text="Fatelep:" />
+                </Border>
+                <Border  BorderThickness="1" BorderBrush="White">
+                    <TextBlock Text="Kőbánya:" />
+                </Border>
+                <Border  BorderThickness="1" BorderBrush="White">
+                    <TextBlock Text="Fémbánya:" />
+                </Border>
+                <Border  BorderThickness="1" BorderBrush="White">
+                    <TextBlock Text="Agyagbánya:" />
+                </Border>
+                <Border  BorderThickness="1" BorderBrush="White">
+                    <TextBlock Text="Drágakőbánya:" />
+                </Border>
+                
+                
+                <Border Margin="0,10,0,0"  BorderThickness="1" BorderBrush="White">
+                    <TextBlock Text="Erdő:" />
+                </Border>
+                <Border  BorderThickness="1" BorderBrush="White">
+                    <TextBlock Text="Kőlelőhely:" />
+                </Border>
+                <Border  BorderThickness="1" BorderBrush="White">
+                    <TextBlock Text="Fémlelőhely:" />
+                </Border>
+                <Border  BorderThickness="1" BorderBrush="White">
+                    <TextBlock Text="Agyaglelőhely:" />
+                </Border>
+                <Border  BorderThickness="1" BorderBrush="White">
+                    <TextBlock Text="Drágakőlelőhely:" />
+                </Border>
+                
+                
+            </StackPanel>
+            <StackPanel Grid.Column="1" Grid.Row="1">
+                <Border  BorderThickness="1" BorderBrush="White">
+                    <TextBlock Text="{Binding Path=SzabadTerulet, StringFormat= {}{0:N0}}" />
+                </Border>
+                <Border  BorderThickness="1" BorderBrush="White">
+                    <TextBlock Text="{Binding Path=Haz, StringFormat= {}{0:N0}}" />
+                </Border>
+                <Border  BorderThickness="1" BorderBrush="White">
+                    <TextBlock Text="{Binding Path=Barakk, StringFormat= {}{0:N0}}" />
+                </Border>
+                <Border  BorderThickness="1" BorderBrush="White">
+                    <TextBlock Text="{Binding Path=Kovacsmuhely, StringFormat= {}{0:N0}}" />
+                </Border>
+                <Border  BorderThickness="1" BorderBrush="White">
+                    <TextBlock Text="{Binding Path=Tanya, StringFormat= {}{0:N0}}" />
+                </Border>
+                <Border  BorderThickness="1" BorderBrush="White">
+                    <TextBlock Text="{Binding Path=Konyvtar, StringFormat= {}{0:N0}}" />
+                </Border>
+                <Border  BorderThickness="1" BorderBrush="White">
+                    <TextBlock Text="{Binding Path=Raktar, StringFormat= {}{0:N0}}" />
+                </Border>
+                <Border  BorderThickness="1" BorderBrush="White">
+                    <TextBlock Text="{Binding Path=Banyak, StringFormat= {}{0:N0}}" />
+                </Border>
+
+                <Border  BorderThickness="1" BorderBrush="White">
+                    <TextBlock Text="{Binding Path=Ortorony, StringFormat= {}{0:N0}}" />
+                </Border>
+                <Border  BorderThickness="1" BorderBrush="White">
+                    <TextBlock Text="{Binding Path=Kocsma, StringFormat= {}{0:N0}}" />
+                </Border>
+                <Border  BorderThickness="1" BorderBrush="White">
+                    <TextBlock Text="{Binding Path=Templom, StringFormat= {}{0:N0}}" />
+                </Border>
+                <Border  BorderThickness="1" BorderBrush="White">
+                    <TextBlock Text="{Binding Path=Korhaz, StringFormat= {}{0:N0}}" />
+                </Border>
+                <Border  BorderThickness="1" BorderBrush="White">
+                    <TextBlock Text="{Binding Path=Piac, StringFormat= {}{0:N0}}" />
+                </Border>
+                <Border  BorderThickness="1" BorderBrush="White">
+                    <TextBlock Text="{Binding Path=Bank, StringFormat= {}{0:N0}}" />
+                </Border>
+
+
+                <Border  BorderThickness="1" Margin="0,10,0,0" BorderBrush="White">
+                    <TextBlock Text="{Binding Path=Fatelep, StringFormat= {}{0:N0}}" />
+                </Border>
+                <Border  BorderThickness="1" BorderBrush="White">
+                    <TextBlock Text="{Binding Path=Kobanya, StringFormat= {}{0:N0}}" />
+                </Border>
+                <Border  BorderThickness="1" BorderBrush="White">
+                    <TextBlock Text="{Binding Path=Fembanya, StringFormat= {}{0:N0}}" />
+                </Border>
+                <Border  BorderThickness="1" BorderBrush="White">
+                    <TextBlock Text="{Binding Path=Agyagbanya, StringFormat= {}{0:N0}}" />
+                </Border>
+                <Border  BorderThickness="1" BorderBrush="White">
+                    <TextBlock Text="{Binding Path=Dragakobanya, StringFormat= {}{0:N0}}" />
+                </Border>
+
+
+                <Border Margin="0,10,0,0"  BorderThickness="1" BorderBrush="White">
+                    <TextBlock Text="{Binding Path=Erdo, StringFormat= {}{0:N0}}" />
+                </Border>
+                <Border  BorderThickness="1" BorderBrush="White">
+                    <TextBlock Text="{Binding Path=Kolelohely, StringFormat= {}{0:N0}}" />
+                </Border>
+                <Border  BorderThickness="1" BorderBrush="White">
+                    <TextBlock Text="{Binding Path=Femlelohely, StringFormat= {}{0:N0}}" />
+                </Border>
+                <Border  BorderThickness="1" BorderBrush="White">
+                    <TextBlock Text="{Binding Path=Agyaglelohely, StringFormat= {}{0:N0}}" />
+                </Border>
+                <Border  BorderThickness="1" BorderBrush="White">
+                    <TextBlock Text="{Binding Path=Dragakolelohely, StringFormat= {}{0:N0}}" />
+                </Border>
+            </StackPanel>
+            <TextBlock Grid.Row="2" Grid.ColumnSpan="2" HorizontalAlignment="Center" Text="{Binding Date, StringFormat=\{0:yyyy.MM.dd HH:mm:ss\}}" />
+
+        </Grid>
+    <Grid Name="gridGomb" >
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="10*"/>
+            <ColumnDefinition Width="10*"/>
+            <ColumnDefinition Width="*"/>
+            <ColumnDefinition Width="10*"/>
+            <ColumnDefinition Width="10*"/>
+        </Grid.ColumnDefinitions>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+        
+
+        
+
+        <Border Background="#FF8D6243" Grid.ColumnSpan="5" BorderThickness="0,0,0,4" BorderBrush="#FFE4D9C3" >
+        <TextBlock  Name="txtNev" FontWeight="SemiBold" HorizontalAlignment="Center"  Text="{Binding Path=NevCsop}" ToolTip="Bal klikkre a sorszám vágólapra kerül" MouseLeftButtonUp="txtNev_MouseLeftButtonUp" Foreground="#FFDEFFFF"/>
+        </Border>
+        
+        <Border Grid.Row="1" BorderThickness="1" BorderBrush="White">
+            <TextBlock Text="Föld:" />
+        </Border>
+        <Border Grid.Row="1" Grid.Column="1" BorderThickness="1" BorderBrush="White">
+            <TextBlock HorizontalAlignment="Right" >
+                <TextBlock.Text>
+                    <MultiBinding StringFormat=" {0} hektár">
+                        <Binding Path="Fold"/>
+                    </MultiBinding>
+                </TextBlock.Text>
+            </TextBlock>
+        </Border>
+
+        <Border Grid.Row="2" BorderThickness="1" BorderBrush="White">
+            <TextBlock Text="Népesség:" />
+        </Border>
+        <Border Grid.Row="2" Grid.Column="1" BorderThickness="1" BorderBrush="White">
+            <TextBlock HorizontalAlignment="Right" >
+                <TextBlock.Text>
+                    <MultiBinding StringFormat=" {0:N0}">
+                        <Binding Path="Nepesseg" />
+                    </MultiBinding>
+                </TextBlock.Text>
+            </TextBlock>
+        </Border>
+
+        <Border Grid.Row="3" BorderThickness="1" BorderBrush="White">
+            <TextBlock Text="Foglalkoztatottság:" />
+        </Border>
+        <Border Grid.Row="3" Grid.Column="1" BorderThickness="1" BorderBrush="White">
+            <TextBlock HorizontalAlignment="Right" >
+                <TextBlock.Text>
+                    <MultiBinding StringFormat=" {0}%">
+                        <Binding Path="Foglalkoztatottsag" />
+                    </MultiBinding>
+                </TextBlock.Text>
+            </TextBlock>
+        </Border>
+
+        <Border Grid.Row="4" BorderThickness="1" BorderBrush="White">
+            <TextBlock Text="Pénz:" />
+        </Border>
+        <Border Grid.Row="4" Grid.Column="1" BorderThickness="1" BorderBrush="White">
+            <TextBlock HorizontalAlignment="Right" >
+                <TextBlock.Text>
+                    <MultiBinding StringFormat=" {0:N0}">
+                        <Binding Path="Penz" />
+                    </MultiBinding>
+                </TextBlock.Text>
+            </TextBlock>
+        </Border>
+
+        <Border Grid.Row="5" BorderThickness="1" BorderBrush="White">
+            <TextBlock Text="Étel:" />
+        </Border>
+        <Border Grid.Row="5" Grid.Column="1" BorderThickness="1" BorderBrush="White">
+            <TextBlock HorizontalAlignment="Right" >
+                <TextBlock.Text>
+                    <MultiBinding StringFormat=" {0:N0} bála">
+                        <Binding Path="Etel" />
+                    </MultiBinding>
+                </TextBlock.Text>
+            </TextBlock>
+        </Border>
+
+        <Border Grid.Row="6" BorderThickness="1" BorderBrush="White">
+            <TextBlock Text="Rúna:" />
+        </Border>
+        <Border Grid.Row="6" Grid.Column="1" BorderThickness="1" BorderBrush="White">
+            <TextBlock HorizontalAlignment="Right" >
+                <TextBlock.Text>
+                    <MultiBinding StringFormat=" {0:N0} rúna">
+                        <Binding Path="Runa" />
+                    </MultiBinding>
+                </TextBlock.Text>
+            </TextBlock>
+        </Border>
+
+        <Border Grid.Row="7" BorderThickness="1" BorderBrush="White">
+            <TextBlock Text="Morál:" />
+        </Border>
+        <Border Grid.Row="7" Grid.Column="1" BorderThickness="1" BorderBrush="White">
+            <TextBlock HorizontalAlignment="Right" >
+                <TextBlock.Text>
+                    <MultiBinding StringFormat=" {0:N0} %">
+                        <Binding Path="Moral" />
+                    </MultiBinding>
+                </TextBlock.Text>
+            </TextBlock>
+        </Border>
+
+        <Border Grid.Row="8" BorderThickness="1" BorderBrush="White">
+            <TextBlock Text="Katonai morál:" />
+        </Border>
+        <Border Grid.Row="8" Grid.Column="1" BorderThickness="1" BorderBrush="White">
+            <TextBlock HorizontalAlignment="Right" >
+                <TextBlock.Text>
+                    <MultiBinding StringFormat=" {0:N0} %">
+                        <Binding Path="Katmoral" />
+                    </MultiBinding>
+                </TextBlock.Text>
+            </TextBlock>
+        </Border>
+
+        <Border Grid.Row="9" BorderThickness="1" BorderBrush="White">
+            <TextBlock Text="Szövetség:" />
+        </Border>
+        <Border Grid.Row="9" Grid.Column="1" BorderThickness="1" BorderBrush="White">
+            <TextBlock HorizontalAlignment="Right" >
+                <TextBlock.Text>
+                    <MultiBinding StringFormat=" {0}">
+                        <Binding Path="Szovetseg" />
+                    </MultiBinding>
+                </TextBlock.Text>
+            </TextBlock>
+        </Border>
+
+        <Border Grid.Row="10" BorderThickness="1" BorderBrush="White">
+            <TextBlock Text="Személyiség:" />
+        </Border>
+        <Border Grid.Row="10" Grid.Column="1" BorderThickness="1" BorderBrush="White">
+            <TextBlock HorizontalAlignment="Right" TextWrapping="Wrap">
+                <TextBlock.Text>
+                    <MultiBinding StringFormat=" {0}">
+                        <Binding Path="Szemelyiseg" />
+                    </MultiBinding>
+                </TextBlock.Text>
+            </TextBlock>
+        </Border>
+
+        <Border Grid.Row="11" Grid.Column="0"  BorderThickness="1" BorderBrush="White" Background="#FF8D6243">
+            <TextBlock Text="Érték:"  Foreground="White"/>
+        </Border>
+        <Border Grid.Row="11" Grid.Column="1" BorderThickness="1" BorderBrush="White" Background="#FF8D6243">
+            <TextBlock HorizontalAlignment="Right" TextWrapping="Wrap" FontWeight="SemiBold" Foreground="White">
+                <TextBlock.Text>
+                    <MultiBinding StringFormat=" {0:N0}">
+                        <Binding Path="Ertek" />
+                    </MultiBinding>
+                </TextBlock.Text>
+            </TextBlock>
+        </Border>
+
+
+        <Border Grid.Row="1"  Grid.Column="3" BorderThickness="1" BorderBrush="White">
+            <TextBlock Text="Katona:" />
+        </Border>
+        <Border Grid.Row="1" Grid.Column="4" BorderThickness="1" BorderBrush="White">
+            <TextBlock HorizontalAlignment="Right" >
+                <TextBlock.Text>
+                    <MultiBinding StringFormat=" {0:N0}">
+                        <Binding Path="Katona"/>
+                    </MultiBinding>
+                </TextBlock.Text>
+            </TextBlock>
+        </Border>
+
+        <Border Grid.Row="2"  Grid.Column="3" BorderThickness="1" BorderBrush="White">
+            <TextBlock Text="Védő:" />
+        </Border>
+        <Border Grid.Row="2" Grid.Column="4" BorderThickness="1" BorderBrush="White">
+            <TextBlock HorizontalAlignment="Right" >
+                <TextBlock.Text>
+                    <MultiBinding StringFormat=" {0:N0}">
+                        <Binding Path="Vedo"/>
+                    </MultiBinding>
+                </TextBlock.Text>
+            </TextBlock>
+        </Border>
+
+        <Border Grid.Row="3" Grid.Column="3"  BorderThickness="1" BorderBrush="White">
+            <TextBlock Text="Támadó:" />
+        </Border>
+        <Border Grid.Row="3" Grid.Column="4" BorderThickness="1" BorderBrush="White">
+            <TextBlock HorizontalAlignment="Right" >
+                <TextBlock.Text>
+                    <MultiBinding StringFormat=" {0:N0}">
+                        <Binding Path="Tamado" />
+                    </MultiBinding>
+                </TextBlock.Text>
+            </TextBlock>
+        </Border>
+
+        <Border Grid.Row="4" Grid.Column="3"  BorderThickness="1" BorderBrush="White">
+            <TextBlock Text="Íjász:" />
+        </Border>
+        <Border Grid.Row="4" Grid.Column="4" BorderThickness="1" BorderBrush="White">
+            <TextBlock HorizontalAlignment="Right" >
+                <TextBlock.Text>
+                    <MultiBinding StringFormat=" {0:N0}">
+                        <Binding Path="Ijasz" />
+                    </MultiBinding>
+                </TextBlock.Text>
+            </TextBlock>
+        </Border>
+
+        <Border Grid.Row="5" Grid.Column="3"  BorderThickness="1" BorderBrush="White">
+            <TextBlock Text="Lovas:" />
+        </Border>
+        <Border Grid.Row="5" Grid.Column="4" BorderThickness="1" BorderBrush="White">
+            <TextBlock HorizontalAlignment="Right" >
+                <TextBlock.Text>
+                    <MultiBinding StringFormat=" {0:N0}">
+                        <Binding Path="Lovas" />
+                    </MultiBinding>
+                </TextBlock.Text>
+            </TextBlock>
+        </Border>
+
+        <Border Grid.Row="6" Grid.Column="3"  BorderThickness="1" BorderBrush="White">
+            <TextBlock Text="Elit:" />
+        </Border>
+        <Border Grid.Row="6" Grid.Column="4" BorderThickness="1" BorderBrush="White">
+            <TextBlock HorizontalAlignment="Right" >
+                <TextBlock.Text>
+                    <MultiBinding StringFormat=" {0:N0}">
+                        <Binding Path="Elit" />
+                    </MultiBinding>
+                </TextBlock.Text>
+            </TextBlock>
+        </Border>
+
+        <Border Grid.Row="7" Grid.Column="3"  BorderThickness="1" BorderBrush="White">
+            <TextBlock Text="Varázsló:" />
+        </Border>
+        <Border Grid.Row="7" Grid.Column="4" BorderThickness="1" BorderBrush="White">
+            <TextBlock HorizontalAlignment="Right" >
+                <TextBlock.Text>
+                    <MultiBinding StringFormat=" {0:N0}">
+                        <Binding Path="Varazslo" />
+                    </MultiBinding>
+                </TextBlock.Text>
+            </TextBlock>
+        </Border>
+
+        <Border Grid.Row="8"  Grid.Column="3" BorderThickness="1" BorderBrush="White">
+            <TextBlock Text="Tolvaj:" />
+        </Border>
+        <Border Grid.Row="8" Grid.Column="4" BorderThickness="1" BorderBrush="White">
+            <TextBlock HorizontalAlignment="Right" >
+                <TextBlock.Text>
+                    <MultiBinding StringFormat=" {0:N0}">
+                        <Binding Path="Tolvaj" />
+                    </MultiBinding>
+                </TextBlock.Text>
+            </TextBlock>
+        </Border>
+
+        <Border Grid.Row="9" Grid.Column="3"  BorderThickness="1" BorderBrush="White">
+            <TextBlock Text="Faj:" />
+        </Border>
+        <Border Grid.Row="9" Grid.Column="4" BorderThickness="1" BorderBrush="White">
+            <TextBlock HorizontalAlignment="Right" >
+                <TextBlock.Text>
+                    <MultiBinding StringFormat=" {0:N0}">
+                        <Binding Path="Faj" />
+                    </MultiBinding>
+                </TextBlock.Text>
+            </TextBlock>
+        </Border>
+
+        <Border Grid.Row="10" Grid.Column="3"  BorderThickness="1" BorderBrush="White">
+            <TextBlock Text="Hírnév:" />
+        </Border>
+        <Border Grid.Row="10" Grid.Column="4" BorderThickness="1" BorderBrush="White">
+            <TextBlock HorizontalAlignment="Right" >
+                <TextBlock.Text>
+                        <MultiBinding StringFormat=" {0:N0}">
+                        <Binding Path="Hirnev" />
+                    </MultiBinding>
+                </TextBlock.Text>
+            </TextBlock>
+        </Border>
+
+        
+
+        <Border Grid.Row="11" Grid.Column="3" BorderThickness="1" BorderBrush="White" Background="#FF8D6243">
+            <TextBlock Text="Helyezés:"  Foreground="White"/>
+        </Border>
+        <Border Grid.Row="11" Grid.Column="4" BorderThickness="1" BorderBrush="White" Background="#FF8D6243">
+            <TextBlock HorizontalAlignment="Right" TextWrapping="Wrap" FontWeight="SemiBold" Foreground="White">
+                <TextBlock.Text>
+                    <MultiBinding StringFormat=" {0:N0}">
+                        <Binding Path="Helyezes" />
+                    </MultiBinding>
+                </TextBlock.Text>
+            </TextBlock>
+        </Border>
+
+        <TextBlock Grid.Row="12" Grid.ColumnSpan="5" HorizontalAlignment="Center" Text="{Binding Date, StringFormat=\{0:yyyy.MM.dd HH:mm:ss\}}" />
+
+        <StatusBar Grid.Row="13" Grid.ColumnSpan="5" Background="#FFE5D3B6" Height="25" >
+
+            <TextBlock Name="txtStatus" />
+
+        </StatusBar>
+    </Grid>
+    </Grid>
+</Window>

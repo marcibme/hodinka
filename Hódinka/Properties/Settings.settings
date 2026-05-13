@@ -1,0 +1,21 @@
+﻿<?xml version='1.0' encoding='utf-8'?>
+<SettingsFile xmlns="http://schemas.microsoft.com/VisualStudio/2004/01/settings" CurrentProfile="(Default)" GeneratedClassNamespace="Hódinka.Properties" GeneratedClassName="Settings">
+  <Profiles />
+  <Settings>
+    <Setting Name="HideGombColumns" Type="System.String" Scope="User">
+      <Value Profile="(Default)">Nepesseg;Foglalkoztatottsag;Etel;Runa;Moral;Szint;Csoport;Szemelyiseg</Value>
+    </Setting>
+    <Setting Name="HideEplistColumns" Type="System.String" Scope="User">
+      <Value Profile="(Default)">Korhaz;Piac;Bank;Fatelep;Kobanya;Fembanya;Agyagbanya;Dragakobanya;Erdo;Kolelohely;Femlelohely;Agyaglelohely;Dragakolelohely</Value>
+    </Setting>
+    <Setting Name="DefaultCsopId" Type="System.String" Scope="User">
+      <Value Profile="(Default)">5/W</Value>
+    </Setting>
+    <Setting Name="GombColumnOrder" Type="System.String" Scope="User">
+      <Value Profile="(Default)" />
+    </Setting>
+    <Setting Name="EplistColumnOrder" Type="System.String" Scope="User">
+      <Value Profile="(Default)" />
+    </Setting>
+  </Settings>
+</SettingsFile>
